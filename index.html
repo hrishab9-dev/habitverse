@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b100f"><title>HABITVERSE — Build your better self</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar"><a class="brand" href="#">HABIT<span>VERSE.</span></a><div class="top-actions"><span id="user-label" class="muted"></span><button id="logout-btn" class="btn ghost hidden">Log out</button></div></header>
+  <section id="auth-view" class="auth-wrap">
+    <div class="auth-card">
+      <div class="eyebrow">BUILD YOUR BETTER SELF</div><h1 id="auth-title">Welcome back.</h1><p class="muted" id="auth-copy">Sign in to continue your journey.</p>
+      <form id="auth-form">
+        <label>Email<input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<input id="auth-password" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required></label>
+        <button id="auth-submit" class="btn primary full" type="submit">Log in</button>
+      </form>
+      <p class="auth-switch"><span id="switch-copy">New to Habitverse?</span> <button id="auth-switch" class="link-btn">Create an account</button></p>
+      <p class="tiny muted">Your account and progress are private to you.</p>
+    </div>
+  </section>
+
+  <main id="app-view" class="hidden">
+    <div class="welcome-row"><div><div class="eyebrow" id="today-label"></div><h1>Make today count<span class="green">.</span></h1><p class="muted">Small steps. Real progress.</p></div><div class="level-pill">LEVEL <b id="level-value">1</b></div></div>
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-tab="overview">Overview</button><button class="tab" data-tab="habits">My habits</button><button class="tab" data-tab="monthly">Monthly sheet</button><button class="tab" data-tab="money">Money</button><button class="tab" data-tab="profile">Profile</button>
+    </nav>
+    <section id="page-overview" class="page">
+      <div class="hero panel"><div><div class="eyebrow">TODAY'S PROGRESS</div><div class="hero-number" id="today-percent">0%</div><p class="muted" id="today-count">0 of 0 habits completed</p><div class="progress"><span id="today-bar"></span></div></div><div class="hero-icon">✦</div></div>
+      <div class="stats-grid">
+        <article class="panel stat"><span class="muted">TOTAL XP</span><b id="xp-value">0</b><small>Experience earned</small></article>
+        <article class="panel stat"><span class="muted">CURRENT LEVEL</span><b id="level-stat">1</b><small id="next-level">200 XP to next level</small></article>
+        <article class="panel stat"><span class="muted">CURRENT STREAK</span><b id="streak-value">0 🔥</b><small>Consecutive active days</small></article>
+        <article class="panel stat"><span class="muted">THIS MONTH SPENT</span><b id="spent-value">₹0</b><small>Recorded expenses</small></article>
+      </div>
+      <div class="panel"><div class="section-head"><h2>Today's habits</h2><button class="btn ghost small-btn" data-open="habits">Manage habits</button></div><div id="overview-habits" class="habit-list"></div></div>
+    </section>
+
+    <section id="page-habits" class="page hidden">
+      <div class="section-head"><div><div class="eyebrow">YOUR DAILY ROUTINE</div><h2>My habits</h2></div><span class="chip" id="habit-total">0 ACTIVE</span></div>
+      <div class="panel"><form id="habit-form" class="add-form"><input id="habit-name" maxlength="60" placeholder="Write a habit, e.g. Read 20 minutes" required><input id="habit-icon" class="icon-input" maxlength="4" value="⭐" aria-label="Habit emoji"><select id="habit-xp"><option value="10">Easy · 10 XP</option><option value="20" selected>Medium · 20 XP</option><option value="30">Hard · 30 XP</option></select><button class="btn primary" type="submit">Add habit</button></form></div>
+      <div class="panel"><div class="section-head"><h2>Today's checklist</h2><span class="muted" id="habit-date"></span></div><div id="habit-list" class="habit-list"></div></div>
+    </section>
+
+    <section id="page-monthly" class="page hidden">
+      <div class="section-head"><div><div class="eyebrow">CONSISTENCY IS EVERYTHING</div><h2>Monthly habit sheet</h2></div></div>
+      <div class="panel month-controls"><label>Choose month<input type="month" id="month-picker"></label><span class="muted">Tick each day you complete a habit.</span></div>
+      <div class="panel"><div class="section-head"><h2>My habits</h2><span class="chip" id="month-percent">0% complete</span></div><div class="table-wrap"><table id="month-table"></table></div><div class="legend">☑ Completed &nbsp; · &nbsp; ☐ Not completed</div></div>
+      <div class="panel"><h2>Individual progress</h2><div id="month-summary"></div></div>
+    </section>
+
+    <section id="page-money" class="page hidden">
+      <div class="section-head"><div><div class="eyebrow">BE MINDFUL WITH MONEY</div><h2>Money tracker</h2></div></div>
+      <div class="stats-grid"><article class="panel stat"><span class="muted">THIS MONTH</span><b id="money-spent">₹0</b><small>Total expenses</small></article><article class="panel stat"><span class="muted">MONTHLY BUDGET</span><b id="budget-value">₹5,000</b><small id="budget-left">₹5,000 remaining</small></article></div>
+      <div class="panel"><h2>Budget usage</h2><div class="progress"><span id="budget-bar"></span></div><form id="budget-form" class="inline-form"><label>Monthly budget (₹)<input type="number" min="1" max="100000000" id="budget-input" required></label><button class="btn ghost" type="submit">Update budget</button></form></div>
+      <div class="panel"><h2>Add an expense</h2><form id="expense-form" class="expense-form"><input id="expense-name" maxlength="80" placeholder="What did you spend on?" required><input id="expense-amount" type="number" min="1" max="10000000" placeholder="Amount ₹" required><select id="expense-category"><option>Food</option><option>Travel</option><option>Shopping</option><option>Education</option><option>Bills</option><option>Other</option></select><input id="expense-date" type="date" required><button class="btn primary" type="submit">Save expense</button></form></div>
+      <div class="panel"><h2>Expense history</h2><div id="expense-list"></div></div>
+    </section>
+
+    <section id="page-profile" class="page hidden">
+      <div class="section-head"><div><div class="eyebrow">YOUR ACCOUNT</div><h2>Profile & reminders</h2></div></div>
+      <div class="panel profile-card"><div class="avatar" id="profile-avatar">H</div><div><h2 id="profile-email">Account</h2><p class="muted">Your private Habitverse workspace</p></div></div>
+      <div class="panel"><h2>Daily reminder</h2><p class="muted">Browser reminders work while this website is open. Background reminders need a push-notification service.</p><form id="reminder-form" class="inline-form"><label>Reminder time<input type="time" id="reminder-time" value="20:00"></label><button class="btn ghost" type="submit">Save reminder</button></form><p class="tiny muted" id="reminder-status"></p></div>
+      <div class="panel"><h2>Account data</h2><p class="muted">Your habits, check-ins and expenses are stored under your signed-in account.</p><button id="refresh-btn" class="btn ghost">Refresh data</button></div>
+    </section>
+    
+  </main>
+  <div id="notice" class="notice" role="status"></div>
+  <footer>HABITVERSE · EVERY SMALL STEP COUNTS.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
